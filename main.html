@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Delhi Memory ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg,#ffe5ef,#e9e2ff,#dff5ff);
+  color: #65516f;
+}
+
+.card {
+  width: min(90%,470px);
+  padding: 35px 26px;
+  text-align: center;
+  background: rgba(255,255,255,.9);
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 15px 50px rgba(153,110,180,.18);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 2;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px) scale(.96);}
+  to {opacity:1;transform:translateY(0) scale(1);}
+}
+
+.hidden {display:none!important;}
+
+.emoji {
+  font-size: 55px;
+  margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-9px);}
+}
+
+h1 {
+  font-family:'Pacifico',cursive;
+  font-size:27px;
+  color:#e879aa;
+  font-weight:normal;
+  margin-bottom:18px;
+}
+
+p {
+  font-size:14px;
+  line-height:1.95;
+  margin-bottom:18px;
+}
+
+.highlight {
+  color:#d96f9f;
+  font-weight:700;
+}
+
+button {
+  font-family:'Quicksand',sans-serif;
+  border:none;
+  padding:13px 23px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .25s;
+}
+
+button:hover {transform:scale(1.05);}
+
+.primary {
+  color:white;
+  background:linear-gradient(120deg,#f28db8,#b49af2);
+  box-shadow:0 6px 18px #e7b4d5;
+}
+
+.secondary {
+  background:#f1eafa;
+  color:#9477b5;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:23px;
+  min-height:60px;
+}
+
+.footer {
+  font-size:12px;
+  color:#b18dbb;
+  margin-top:23px;
+}
+
+.chapter-label {
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+  color:#b18dbb;
+}
+
+.progress {
+  width:100%;
+  height:6px;
+  background:#f2e5f2;
+  border-radius:20px;
+  margin:13px 0 22px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,#f28db8,#b49af2);
+  border-radius:20px;
+}
+
+.story-box {
+  background:#fff5f9;
+  border:1px solid #f8dfeb;
+  border-radius:18px;
+  padding:18px;
+  margin:17px 0;
+  text-align:left;
+}
+
+.story-box p {margin-bottom:12px;}
+.story-box p:last-child {margin-bottom:0;}
+
+.quote {
+  text-align:center;
+  font-style:italic;
+  color:#d96f9f;
+  font-weight:700;
+}
+
+#noBtn {
+  position: fixed;
+  z-index: 9999;
+  white-space: nowrap;
+  transition: left 0.18s ease, top 0.18s ease;
+  user-select: none;
+  touch-action: none;
+}
+.heart {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  z-index:1;
+}
+
+@keyframes floatUp {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:380px) {
+  .card {padding:28px 18px;}
+  h1 {font-size:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<div class="card" id="welcome">
+
+  <div class="emoji">🐻💗</div>
+
+  <h1>Hey, My Favourite Person!</h1>
+
+  <p>
+    Some journeys are remembered because
+    of the destination.
+
+    <br><br>
+
+    And some are remembered because
+    of the person who made them special.
+
+    <br><br>
+
+    This little page is about one such
+    beautiful evening in Delhi.
+
+    <br><br>
+
+    <span class="highlight">
+      A job interview, an unexpected meeting
+      and a memory that never really left.
+    </span>
+
+    <br><br>
+
+    Ready to revisit that day?
+  </p>
+
+  <button class="primary" onclick="showPage('chapter1')">
+    Let's go back in time ♡
+  </button>
+
+  <div class="footer">A little story, written with lots of love ✨</div>
+</div>
+
+
+<!-- CHAPTER 1 -->
+
+<div class="card hidden" id="chapter1">
+
+  <div class="chapter-label">A LITTLE DELHI MEMORY · CHAPTER 01</div>
+  <div class="progress"><div class="progress-fill" style="width:25%"></div></div>
+
+  <div class="emoji">🏙️🚇</div>
+
+  <h1>The Delhi Excuse</h1>
+
+  <p>
+    Last year, a boy travelled all the way
+    to Delhi for a job interview.
+
+    <br><br>
+
+    He had prepared for the interview,
+    had a few expectations and was
+    probably a little nervous too.
+
+    <br><br>
+
+    The interview went well.
+
+    <br><br>
+
+    But little did he know that the
+    <span class="highlight">best part of his Delhi trip</span>
+    wasn't going to be related to his job at all.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      Someone from his college decided
+      to come and visit him.
+
+      <br><br>
+
+      And suddenly, an ordinary work trip
+      had something extraordinary waiting for it.
+    </p>
+
+    <p class="quote">
+      Sometimes the best surprises
+      are people, not places.
+    </p>
+  </div>
+
+  <div class="emoji">🚉💗</div>
+
+  <h1>Qutub Minar Metro Station</h1>
+
+  <p>
+    And then came that moment.
+
+    <br><br>
+
+    The first view of her at
+    <span class="highlight">Qutub Minar Metro Station.</span>
+
+    <br><br>
+
+    The boy still remembers that sight
+    as if it happened yesterday.
+
+    <br><br>
+
+    And then came that hug.
+
+    <br><br>
+
+    Not just a normal hug.
+    A hug that made the whole journey
+    feel worth it.
+  </p>
+
+  <div class="story-box">
+
+    <p class="quote">
+      "I don't know whether she remembers
+      that exact moment the way I do,
+      but I still carry it with me."
+    </p>
+
+  </div>
+
+  <div class="emoji">🤗✨</div>
+
+  <p>
+    Her smile, his smile, that little excitement
+    of finally meeting...
+
+    <br><br>
+
+    Everything felt so effortlessly beautiful.
+
+    <br><br>
+
+    And somewhere in his heart,
+    he already knew that this evening
+    was going to become a favourite memory.
+  </p>
+
+  <button class="primary" onclick="showPage('chapter2')">
+    Tell me what happened next →
+  </button>
+
+  <div class="footer">Chapter 01 · The First Hug ♡</div>
+</div>
+
+
+<!-- CHAPTER 2 -->
+
+<div class="card hidden" id="chapter2">
+
+  <div class="chapter-label">A LITTLE DELHI MEMORY · CHAPTER 02</div>
+  <div class="progress"><div class="progress-fill" style="width:50%"></div></div>
+
+  <div class="emoji">🌆🌷</div>
+
+  <h1>The Evening I Wanted to Freeze</h1>
+
+  <p>
+    They spent that evening together.
+
+    <br><br>
+
+    They talked, laughed and shared
+    those little smiles which don't need
+    any explanation.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      But there was something the boy
+      probably never said out loud.
+
+      <br><br>
+
+      He kept looking at her quietly,
+      sometimes stealing glances,
+      sometimes pretending to look elsewhere.
+    </p>
+
+    <p>
+      He was watching her smile,
+      noticing every little expression
+      and secretly wishing for one thing.
+    </p>
+
+    <p class="quote">
+      "Bas ye pal yahi tham jaaye.
+      Kaash ye shaam thodi aur lambi ho jaaye."
+    </p>
+
+  </div>
+
+  <div class="emoji">🍽️💞</div>
+
+  <h1>Dinner & Little Things</h1>
+
+  <p>
+    Then came dinner.
+
+    <br><br>
+
+    Sitting together, sharing food,
+    conversations and little moments.
+
+    <br><br>
+
+    Maybe it looked like an ordinary
+    dinner to the rest of the world.
+
+    <br><br>
+
+    But for him, it was one of those
+    evenings he wished he could
+    experience again and again.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      And then she did something
+      that made his heart smile even more.
+
+      <br><br>
+
+      She ordered some food and snacks
+      for him to have on the way.
+
+      <br><br>
+
+      Such a small gesture,
+      but it meant so much.
+    </p>
+
+    <p class="quote">
+      "She was thinking about me
+      even when the evening was about to end."
+    </p>
+
+  </div>
+
+  <div class="emoji">🥹🌸</div>
+
+  <p>
+    He might forget a lot of things
+    about that day someday.
+
+    <br><br>
+
+    But he knows he won't forget
+    how loved and cared for
+    he felt in those little moments.
+  </p>
+
+  <button class="primary" onclick="showPage('chapter3')">
+    There's something more... →
+  </button>
+
+  <div class="footer">Chapter 02 · A Beautiful Evening ♡</div>
+</div>
+
+
+<!-- CHAPTER 3 -->
+
+<div class="card hidden" id="chapter3">
+
+  <div class="chapter-label">A LITTLE DELHI MEMORY · CHAPTER 03</div>
+  <div class="progress"><div class="progress-fill" style="width:75%"></div></div>
+
+  <div class="emoji">🌹🎁</div>
+
+  <h1>The Perfume Theory</h1>
+
+  <p>
+    And then came a gift.
+
+    <br><br>
+
+    A perfume.
+
+    <br><br>
+
+    Maybe for her it was just a thoughtful
+    little present.
+
+    <br><br>
+
+    But for him, it became something
+    much more special.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      He wears that perfume almost every day.
+
+      <br><br>
+
+      Not simply because he likes its fragrance.
+
+      <br><br>
+
+      But because every time he applies it,
+      a little part of that evening comes back.
+    </p>
+
+    <p>
+      The metro station.
+      That first hug.
+      Her smile.
+      Their dinner.
+      The way she cared for him.
+    </p>
+
+    <p class="quote">
+      "It feels as if she's still somewhere
+      very close to me."
+    </p>
+
+  </div>
+
+  <div class="emoji">💗🫂</div>
+
+  <h1>Some Memories Have a Fragrance</h1>
+
+  <p>
+    People say that fragrances can bring
+    back memories.
+
+    <br><br>
+
+    Now this boy knows exactly what
+    that means.
+
+    <br><br>
+
+    Every single day, that perfume
+    reminds him of someone who made
+    one ordinary Delhi evening
+    incredibly special.
+  </p>
+
+  <div class="story-box">
+
+    <p class="quote">
+      "Maybe I cannot have you beside me
+      every day, but this little fragrance
+      makes the distance feel a little smaller."
+    </p>
+
+  </div>
+
+  <p>
+    And honestly, if he could relive
+    just one evening from last year...
+
+    <br><br>
+
+    He would probably choose this one.
+  </p>
+
+  <button class="primary" onclick="showPage('final')">
+    One last little thing... 🥺
+  </button>
+
+  <div class="footer">Chapter 03 · The Perfume Theory ♡</div>
+</div>
+
+
+<!-- FINAL QUESTION -->
+
+<div class="card hidden" id="final">
+
+  <div class="emoji">🚗❤️</div>
+
+  <h1>A Little Request for Next Time</h1>
+
+  <p>
+    So, there's something this boy
+    has been wanting to ask you.
+  </p>
+
+  <div class="story-box">
+
+    <p>
+      Remember the last time
+      we were together in the car?
+
+      <br><br>
+
+      We were sitting so close,
+      yet somehow I couldn't gather
+      the courage to hold your hand.
+    </p>
+
+    <p>
+      Maybe I was nervous.
+      Maybe I was overthinking.
+
+      <br><br>
+
+      Or maybe I just didn't want
+      to make you uncomfortable.
+    </p>
+
+    <p>
+      But this time, when I come to Delhi again,
+      I have one tiny request.
+    </p>
+
+  </div>
+
+  <div class="emoji">🥺🤝</div>
+
+  <h1>Can I Hold Your Hand?</h1>
+
+  <p>
+    Just for <span class="highlight">ONE MINUTE.</span>
+
+    <br><br>
+
+    When we're sitting together
+    in the car, can I gently hold
+    your hand for a minute?
+
+    <br><br>
+
+    No big promises.
+    No complicated expectations.
+
+    <br><br>
+
+    Just one little moment
+    that I couldn't create last time.
+
+    <br><br>
+
+    <span class="highlight">
+      And only if you feel comfortable with it.
+    </span>
+  </p>
+
+  <div class="story-box">
+    <p class="quote">
+      "I don't need the whole world
+      to stop this time.
+
+      Just one minute,
+      your hand in mine,
+      and a memory worth keeping forever."
+    </p>
+  </div>
+
+  <div style="font-size:13px;color:#b18dbb;font-weight:700;">
+    SO, MISS BEAUTIFUL...
+  </div>
+
+  <div class="buttons" id="questionButtons">
+
+    <button class="primary" id="yesBtn" onclick="sayYes()">
+      YES, YOU CAN ♡
+    </button>
+
+    <button class="secondary" id="noBtn" type="button">
+      NO 🙈
+    </button>
+
+  </div>
+
+  <div class="small" id="hint">
+    The NO button seems a little shy today. 😂
+  </div>
+
+  <div class="footer">
+    Whatever your answer, this memory will always be special. ♡
+  </div>
+
+</div>
+
+
+<!-- YES PAGE -->
+
+<div class="card hidden" id="success">
+
+  <div class="emoji">🥹💗</div>
+
+  <h1>You Just Made His Day!</h1>
+
+  <p>
+    Wait... really?
+
+    <br><br>
+
+    <span class="highlight">
+      ONE MINUTE APPROVED! ❤️
+    </span>
+
+    <br><br>
+
+    Now this boy has something
+    beautiful to look forward to.
+
+    <br><br>
+
+    Next time in Delhi,
+    hopefully that car ride will have
+    one little moment he has been
+    thinking about for so long.
+  </p>
+
+  <div class="story-box">
+
+    <p class="quote">
+      "I'll hold your hand gently,
+      and I promise I'll remember
+      that one minute for a very long time."
+    </p>
+
+  </div>
+
+  <div class="emoji">🚗🤝💞</div>
+
+  <p>
+    And who knows...
+
+    <br><br>
+
+    Maybe the best part of the next Delhi trip
+    won't be the destination either.
+
+    <br><br>
+
+    It'll be you. Again.
+  </p>
+
+  <div class="footer">To our next beautiful memory ♡</div>
+
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(id) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.add('hidden');
+  });
+
+  document.getElementById(id).classList.remove('hidden');
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+}
+
+
+// YES BUTTON
+
+function sayYes() {
+  showPage('success');
+  celebration();
+}
+
+
+
+// RUNAWAY NO BUTTON - FULL SCREEN DANCE 😂
+
+const noBtn = document.getElementById('noBtn');
+const finalPage = document.getElementById('final');
+
+let lastMove = 0;
+let noButtonActive = false;
+
+function activateNoButton() {
+  if(noButtonActive) return;
+
+  noButtonActive = true;
+
+  const rect = noBtn.getBoundingClientRect();
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = rect.left + 'px';
+  noBtn.style.top = rect.top + 'px';
+}
+
+function moveNoButton() {
+
+  if(finalPage.classList.contains('hidden')) return;
+
+  activateNoButton();
+
+  const padding = 15;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  noBtn.style.left =
+    (padding + Math.random() * Math.max(0, maxX-padding)) + 'px';
+
+  noBtn.style.top =
+    (padding + Math.random() * Math.max(0, maxY-padding)) + 'px';
+
+  noBtn.style.transform =
+    `rotate(${Math.random() * 30 - 15}deg)`;
+}
+
+
+// Cursor comes near = BUTTON RUNS!
+
+document.addEventListener('pointermove', (e) => {
+
+  if(finalPage.classList.contains('hidden')) return;
+  if(e.pointerType !== 'mouse') return;
+
+  const rect = noBtn.getBoundingClientRect();
+
+  const x = Math.max(rect.left, Math.min(e.clientX, rect.right));
+  const y = Math.max(rect.top, Math.min(e.clientY, rect.bottom));
+
+  const distance = Math.hypot(e.clientX-x, e.clientY-y);
+
+  if(distance < 75 && Date.now()-lastMove > 180) {
+    lastMove = Date.now();
+    moveNoButton();
+  }
+
+});
+
+
+// Mobile touch
+
+noBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  moveNoButton();
+}, {passive:false});
+
+noBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
+
+
+// Reset button when final chapter opens
+
+const originalShowPage = showPage;
+
+showPage = function(id) {
+
+  originalShowPage(id);
+
+  if(id === 'final') {
+
+    noButtonActive = false;
+
+    noBtn.style.position = 'relative';
+    noBtn.style.left = '';
+    noBtn.style.top = '';
+    noBtn.style.transform = '';
+
+  }
+
+};
+
+
+
+// FLOATING HEARTS
+
+const symbols = ['♡','💗','💕','✨','🌸'];
+
+function createHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.textContent = symbols[
+    Math.floor(Math.random() * symbols.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + 'px';
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 600);
+
+
+// CELEBRATION
+
+function celebration() {
+  for(let i=0; i<40; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+</script>
+
+</body>
+</html>
